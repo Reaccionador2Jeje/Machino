@@ -1,0 +1,16 @@
+name: Machino CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: laytan/setup-odin@v2
+        with:
+          release: dev-2025-04
+      - run: sh build.sh
+      - run: bin/machino selftest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: machino-linux
+          path: bin/machino
